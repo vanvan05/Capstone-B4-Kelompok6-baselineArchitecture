@@ -11,12 +11,27 @@ services:
       POSTGRES_DB: baseline_db
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
-      - postgres_data:/var/lib/postgresql/data  # ← biar data ga hilang tiap restart
-    healthcheck:                                 # ← biar service lain tau postgres sudah ready
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d baseline_db"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  backend-api:
+    build:
+      context: ./backend-api
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: user
+      DB_PASSWORD: password
+      DB_NAME: baseline_db
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:

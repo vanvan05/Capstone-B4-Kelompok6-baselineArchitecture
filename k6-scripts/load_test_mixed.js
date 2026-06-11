@@ -9,7 +9,6 @@ const DURATION = __ENV.DURATION || '3m';
 const ACCOUNT_ID = __ENV.ACCOUNT_ID || '77584660-63ad-413c-b186-9eceb1c35fc9';
 const TARGET_ID = __ENV.TARGET_ID || '28e4aecf-2954-46e4-8a61-f7a77dbe8b4b';
 
-// 🔥 Custom error metrics per endpoint
 const errorBalance = new Rate('error_balance');
 const errorTrxRead = new Rate('error_trx_read');
 const errorTrxWrite = new Rate('error_trx_write');
@@ -25,13 +24,6 @@ export let options = {
       maxVUs: 300,
     },
   },
-
-  // // Threshold (opsional tapi bagus buat laporan)
-  // thresholds: {
-  //   error_balance: ['rate < 0.01'],
-  //   error_trx_read: ['rate < 0.01'],
-  //   error_trx_write: ['rate < 0.05'],
-  // },
 };
 
 export default function () {
